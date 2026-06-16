@@ -53,6 +53,9 @@ Your network interface card (NIC) sends and receives raw frames. Wireshark sits 
 
 ---
 
+<img width="666" height="380" alt="Screenshot WireShark Lab2" src="https://github.com/user-attachments/assets/e299b205-6886-41ad-9553-2b94c570bad5" />
+
+
 ## What you will be able to do after completing this lab
 
 | Skill | Real-world application |
@@ -64,6 +67,12 @@ Your network interface card (NIC) sends and receives raw frames. Wireshark sits 
 | Follow and reconstruct TCP streams | Reassemble a full conversation between two hosts from individual packets — the core technique in incident investigation |
 
 ---
+
+<img width="1024" height="559" alt="TCP THREE-WAY HANDSHAKE BLOCK" src="https://github.com/user-attachments/assets/ca81ee38-a3ff-456b-b0d9-f29369c743a3" />
+
+
+
+
 
 ## Prerequisites
 
