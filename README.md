@@ -92,6 +92,11 @@ A packet is a small unit of data that travels across a network. Data is broken i
 ### What is a network protocol?
 A protocol is a set of rules defining how data is formatted and transmitted. DNS translates domain names to IPs. HTTP transfers web content. TCP ensures reliable delivery. ICMP handles ping and diagnostics. Each has its own port number and packet structure.
 
+<img width="1024" height="559" alt="Common Port and Protocols" src="https://github.com/user-attachments/assets/6bef7eb3-3a8b-4904-8140-e31e2092bdc9" />
+
+
+
+
 ### What is the TCP three-way handshake?
 Before two computers can exchange data, they perform a three-step connection setup:
 
