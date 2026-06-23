@@ -1,3 +1,8 @@
+# 🎬 Watch Me Build This Lab!
+
+https://www.loom.com/share/b9ea79821b9346f396d77b7797ee440a
+
+
 # Wireshark-Network-Analysis
 A hands-on lab demonstrating the capture of live network traffic, apply filters, read TCP handshakes, DNS queries and follow TCP streams
 [README.md](https://github.com/user-attachments/files/28819454/README.md)
@@ -20,40 +25,14 @@ This lab teaches you to read network traffic the way experienced analysts do. Th
 
 ## Architecture — How Wireshark captures traffic
 
-```
-  ┌────────────────────┐        raw network packets        ┌──────────────────────┐
-  │    Your Machine    │ ◄────────────────────────────────► │  Internet / Server   │
-  │  Ethernet/Wi-Fi NIC│                                   │  DNS · HTTP · HTTPS  │
-  └────────┬───────────┘                                   └──────────────────────┘
-           │ captures all frames
-           ▼
-  ┌─────────────────────────────────────────────┐
-  │              Wireshark                       │
-  │     Capture engine · WinPcap / Npcap         │
-  └──────────┬──────────────┬───────────────────┘
-             │              │              │
-             ▼              ▼              ▼
-  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐
-  │ DNS analysis │  │TCP handshake │  │ HTTP streams │
-  │Query vs resp.│  │SYN·SYN-ACK·  │  │Follow TCP    │
-  │              │  │ACK           │  │stream        │
-  └──────┬───────┘  └──────┬───────┘  └──────┬───────┘
-         │                 │                  │
-         └─────────────────▼──────────────────┘
-                 ┌──────────────────────┐
-                 │  Display filters     │
-                 │  + export            │
-                 │  ip.addr · dns ·     │
-                 │  http.request        │
-                 └──────────────────────┘
-```
+
+#<img width="666" height="380" alt="Screenshot WireShark Lab2" src="https://github.com/user-attachments/assets/4f3e3116-d2f8-44f4-a222-2a24b8a0393e" />
 
 **How the flow works:**  
 Your network interface card (NIC) sends and receives raw frames. Wireshark sits between the NIC and the OS using Npcap (Windows) or libpcap (macOS/Linux) to capture a copy of every frame passing through. Those frames feed into three primary analysis workflows — DNS, TCP, and HTTP — all of which can be sliced at any time using display filters and exported as `.pcapng` files for evidence or further analysis.
 
 ---
 
-<img width="666" height="380" alt="Screenshot WireShark Lab2" src="https://github.com/user-attachments/assets/e299b205-6886-41ad-9553-2b94c570bad5" />
 
 
 ## What you will be able to do after completing this lab
@@ -67,10 +46,6 @@ Your network interface card (NIC) sends and receives raw frames. Wireshark sits 
 | Follow and reconstruct TCP streams | Reassemble a full conversation between two hosts from individual packets — the core technique in incident investigation |
 
 ---
-
-<img width="1024" height="559" alt="TCP THREE-WAY HANDSHAKE BLOCK" src="https://github.com/user-attachments/assets/ca81ee38-a3ff-456b-b0d9-f29369c743a3" />
-
-
 
 
 
@@ -106,6 +81,11 @@ Client           Server
   │◄─ SYN-ACK ───────│   "Got it — connection accepted"
   │── ACK ──────────►│   "Confirmed — sending data now"
 ```
+
+<img width="1024" height="559" alt="TCP THREE-WAY HANDSHAKE BLOCK" src="https://github.com/user-attachments/assets/ca81ee38-a3ff-456b-b0d9-f29369c743a3" />
+
+
+
 
 If you see a SYN with no SYN-ACK following it, the connection was refused or the server is unreachable. A RST packet means the connection was forcibly closed.
 
@@ -150,6 +130,10 @@ wireshark --version
 5. After 30 seconds, click the **red square** Stop button in the toolbar.
 
 You now have a capture in memory containing every frame that passed through your interface. The volume is intentionally overwhelming — this is exactly why display filters exist.
+
+
+<img width="1417" height="637" alt="TCP_IP_SCREEN CAPTURE" src="https://github.com/user-attachments/assets/04c1f130-0949-4d24-8408-cee7b82a5cc9" />
+
 
 ---
 
@@ -203,6 +187,9 @@ Work through each exercise in order. Each one builds on the previous and teaches
 6. Find the query packet — look in the **Info** column for `Standard query A google.com`.
 7. Find the response packet — look for `Standard query response A google.com`.
 8. Click the response packet. In the **Packet Detail** pane (bottom half), expand `Domain Name System (response)` → `Answers`. Confirm the A record IP matches what `nslookup` returned.
+
+
+<img width="1851" height="997" alt="WIRESHARK DNS QUERY ANSWER" src="https://github.com/user-attachments/assets/6c08e5b4-d5d1-4fc2-b4ba-b726bf095ea7" />
 
 **What you just saw:** Your machine sent a DNS query asking for `google.com`. The DNS server replied with an IP. Your browser then used that IP to make the actual connection. This lookup happens before every website visit, API call, and email your machine sends. In practice, unexpected DNS queries to unusual domains are often the first sign of malware calling home to a command-and-control server.
 
